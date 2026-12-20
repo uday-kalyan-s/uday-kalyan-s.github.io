@@ -194,6 +194,7 @@ const publications = [
   {
     image: pubThumbnail,
     imageAlt: "Shielding-based diffusion planner caching figure",
+    href: "https://sites.google.com/view/aim-ctrl/accepted-papers",
     title:
       "Kill the Rollouts: Online Caching Optimization for Shielding-Based Diffusion Planners",
     authors: "Uday Kalyan S, Varuni Buereddy, Ravi Prakash",
@@ -218,7 +219,7 @@ type Project = {
   linkNote?: string
 }
 
-const paperReviews: Project[] = [
+const paperReadings: Project[] = [
   {
     icon: "database",
     title: "Natural Language to SQL Translation",
@@ -278,7 +279,7 @@ const paperReviews: Project[] = [
     status: "Complete",
     year: "2025",
     description:
-      "Reviewed LIME, which explains individual predictions of any classifier with a local interpretable model.",
+      "Implemented LIME, which explains individual predictions of any classifier with a local interpretable model.",
     href: "https://arxiv.org/abs/1602.04938",
     linkLabel: "View paper",
   },
@@ -515,7 +516,7 @@ export default function App() {
   }, [isLight])
 
   useEffect(() => {
-    const sectionIds = ["home", "publications", "projects", "paper-reviews"]
+    const sectionIds = ["home", "publications", "projects", "paper-readings"]
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -572,16 +573,16 @@ export default function App() {
             </a>
             <a
               className={
-                activeSection === "paper-reviews"
+                activeSection === "paper-readings"
                   ? "nav-link active"
                   : "nav-link"
               }
-              href="#paper-reviews"
+              href="#paper-readings"
               aria-current={
-                activeSection === "paper-reviews" ? "page" : undefined
+                activeSection === "paper-readings" ? "page" : undefined
               }
             >
-              Paper reviews
+              Paper readings
             </a>
             <ThemeButton
               isLight={isLight}
@@ -657,25 +658,27 @@ export default function App() {
           <SectionHeading title="Selected publications" />
           <div className="publication-list">
             {publications.map((publication) => (
-              <article className="publication-card" key={publication.title}>
-                <div className="paper-thumb">
-                  <img
-                    src={publication.image}
-                    alt={publication.imageAlt}
-                    loading="lazy"
-                  />
-                </div>
-                <div className="publication-copy">
-                  <h3>{publication.title}</h3>
-                  <p className="authors">{publication.authors}</p>
-                  <p className="abstract">{publication.description}</p>
-                </div>
-                <div className="publication-meta">
-                  <strong>{publication.year}</strong>
-                  <span className="venue">{publication.venue}</span>
-                  <span className="lab">{publication.lab}</span>
-                </div>
-              </article>
+                <a href={publication.href}>
+                  <article className="publication-card" key={publication.title}>
+                  <div className="paper-thumb">
+                    <img
+                      src={publication.image}
+                      alt={publication.imageAlt}
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="publication-copy">
+                    <h3>{publication.title}</h3>
+                    <p className="authors">{publication.authors}</p>
+                    <p className="abstract">{publication.description}</p>
+                  </div>
+                  <div className="publication-meta">
+                    <strong>{publication.year}</strong>
+                    <span className="venue">{publication.venue}</span>
+                    <span className="lab">{publication.lab}</span>
+                  </div>
+                </article>
+              </a>
             ))}
           </div>
         </section>
@@ -689,13 +692,13 @@ export default function App() {
           </div>
         </section>
 
-        <section className="page-section projects-section" id="paper-reviews">
-          <SectionHeading title="Paper reviews" />
+        <section className="page-section projects-section" id="paper-readings">
+          <SectionHeading title="Paper readings" />
           <p className="section-description">
             Paper readings done for course projects.
           </p>
           <div className="project-grid">
-            {byYear(paperReviews).map((project) => (
+            {byYear(paperReadings).map((project) => (
               <ProjectCard project={project} key={project.title} />
             ))}
           </div>
