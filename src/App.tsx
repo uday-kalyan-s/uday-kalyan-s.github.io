@@ -365,17 +365,6 @@ const projects: Project[] = [
     href: "https://github.com/uday-kalyan-s/codecrafters-sqlite-python",
   },
   {
-    icon: "wave",
-    title: "Loss-Resilient Real-Time Transport",
-    type: "Test Assignment",
-    status: "Complete",
-    year: "2026",
-    description:
-      "Built a UDP sender and receiver with forward error correction behind a pluggable `Encoder` interface. Sliding-window Reed-Solomon over GF(256) with joint Gaussian-elimination decoding recovers back-to-back losses, keeping deadline misses under 0.3% at 100ms delay within a 2x bandwidth cap",
-    stack: "C · Python",
-    href: "https://github.com/uday-kalyan-s/plivo-systems-24AI10014",
-  },
-  {
     icon: "puzzle",
     title: "Temple Trap Solver",
     type: "Intro to AI course project",
